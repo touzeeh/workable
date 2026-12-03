@@ -6,11 +6,11 @@ The app in `site/` is a static GitHub Pages site. A Cloudflare Worker keeps the 
 
 ## Setup
 
-### 1. Enable GitHub Pages
+### 1. Open the phone app
 
-In the repository, open **Settings → Pages** and set **Build and deployment → Source** to **GitHub Actions**. The included workflow deploys the contents of `site/` when the app files change. Tap records do not trigger a website deployment.
+GitHub Pages is enabled for this repository and the first deployment completed. The included workflow deploys the contents of `site/` when the app files change. Tap records do not trigger a website deployment.
 
-Once the first deployment succeeds, the app will be at <https://touzeeh.github.io/workable/>.
+Open the app at <https://touzeeh.github.io/workable/>.
 
 ### 2. Create the private GitHub token
 
