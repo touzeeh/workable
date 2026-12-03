@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#182647" />
+    <meta name="description" content="One tap creates a fresh mark in the Workable GitHub repository." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Tap Log" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>Tap Log — Workable</title>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Workable Tap Log home">
+          <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+            <circle cx="18" cy="18" r="16" fill="currentColor" />
+            <path d="M18 8.5v19M8.5 18h19" stroke="#F7F5ED" stroke-width="2" stroke-linecap="round" />
+            <circle cx="18" cy="18" r="3.5" fill="#FFD873" />
+          </svg>
+          <span class="brand-name">workable</span>
+          <span class="brand-divider" aria-hidden="true">/</span>
+          <span class="brand-product">tap log</span>
+        </a>
+        <button class="install-button" id="installButton" type="button" hidden aria-label="Install Tap Log on this phone">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v11m0 0 4-4m-4 4-4-4M5 16v4h14v-4" /></svg>
+        </button>
+      </header>
+
+      <main class="main-content">
+        <section class="intro" aria-labelledby="pageTitle">
+          <p class="eyebrow"><span class="status-light" id="statusLight" aria-hidden="true"></span><span id="connectionLabel">NEEDS SETUP</span></p>
+          <h1 id="pageTitle">One tap.<br /><span>One new trace.</span></h1>
+          <p class="intro-copy">Leave a little proof you were here. Each press writes a fresh mark to Workable.</p>
+        </section>
+
+        <section class="tap-area" aria-label="Create a GitHub mark">
+          <div class="tap-orbit tap-orbit--outer" aria-hidden="true"></div>
+          <div class="tap-orbit tap-orbit--inner" aria-hidden="true"></div>
+          <button class="tap-button" id="tapButton" type="button" disabled>
+            <span class="tap-button__top">PRESS TO</span>
+            <svg class="tap-button__glyph" viewBox="0 0 32 32" aria-hidden="true">
+              <path d="M16 3.5v25M3.5 16h25" />
+              <circle cx="16" cy="16" r="5.1" />
+            </svg>
+            <span class="tap-button__bottom">MAKE A MARK</span>
+          </button>
+        </section>
+
+        <p class="tap-hint" id="tapHint">Connect the private writer below to turn on the button.</p>
+
+        <section class="receipt" aria-label="Tap history on this phone">
+          <div class="receipt-cell">
+            <p class="receipt-label">ON THIS PHONE</p>
+            <p class="receipt-value"><span id="tapCount">0</span><span class="receipt-unit">marks</span></p>
+          </div>
+          <div class="receipt-cell receipt-cell--latest">
+            <p class="receipt-label">LAST MARK</p>
+            <p class="receipt-latest" id="latestMark">Nothing yet</p>
+          </div>
+        </section>
+
+        <section class="connection-section" aria-label="Phone connection settings">
+          <details id="connectionDetails" open>
+            <summary>
+              <span>Connect this phone</span>
+              <svg class="summary-chevron" viewBox="0 0 20 20" aria-hidden="true"><path d="m5 7.5 5 5 5-5" /></svg>
+            </summary>
+            <div class="connection-body">
+              <p class="connection-copy">Add your private Worker address and tap key once. They stay in this browser on this phone.</p>
+              <form id="connectForm" novalidate>
+                <label for="workerUrl">Worker address</label>
+                <input id="workerUrl" name="workerUrl" type="url" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="https://your-worker.workers.dev" aria-describedby="connectionFeedback" required />
+
+                <label for="buttonKey">Private tap key</label>
+                <input id="buttonKey" name="buttonKey" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Your 64-character key" aria-describedby="connectionFeedback" required />
+
+                <div class="form-actions">
+                  <button class="save-button" type="submit">Save connection</button>
+                  <button class="forget-button" id="forgetConnection" type="button" hidden>Forget</button>
+                </div>
+                <p class="form-feedback" id="connectionFeedback" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </details>
+        </section>
+
+        <p class="privacy-note">Every mark becomes a public file and commit in <a href="https://github.com/touzeeh/workable" target="_blank" rel="noopener noreferrer">touzeeh/workable</a>.</p>
+      </main>
+
+      <footer class="footer">
+        <span>MADE FOR A QUICK MOMENT</span>
+        <span class="footer-spark" aria-hidden="true">✳</span>
+      </footer>
+    </div>
+
+    <p class="sr-only" id="liveStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
+

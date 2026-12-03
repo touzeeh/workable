@@ -1,0 +1,11 @@
+name = "workable-tap-writer"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+
+[vars]
+GITHUB_OWNER = "touzeeh"
+GITHUB_REPO = "workable"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGIN = "https://touzeeh.github.io"
+
