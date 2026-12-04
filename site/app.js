@@ -6,6 +6,7 @@
     lastId: "workable-tap-last-id",
     lastUrl: "workable-tap-last-url",
   };
+  const DEFAULT_ENDPOINT = "https://workable-tap-writer.touxeeh.workers.dev";
   const MIN_KEY_LENGTH = 32;
 
   const tapButton = document.querySelector("#tapButton");
@@ -95,7 +96,7 @@
   }
 
   function loadSettings() {
-    workerUrlInput.value = read(STORAGE.endpoint);
+    workerUrlInput.value = read(STORAGE.endpoint) || DEFAULT_ENDPOINT;
     buttonKeyInput.value = read(STORAGE.key);
     const hasConnection = Boolean(read(STORAGE.endpoint) && read(STORAGE.key));
     connectionDetails.open = !hasConnection;
@@ -137,7 +138,7 @@
   forgetButton.addEventListener("click", () => {
     remove(STORAGE.endpoint);
     remove(STORAGE.key);
-    workerUrlInput.value = "";
+    workerUrlInput.value = DEFAULT_ENDPOINT;
     buttonKeyInput.value = "";
     connectionDetails.open = true;
     setFeedback("Connection forgotten on this phone.");
