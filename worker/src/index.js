@@ -59,7 +59,7 @@ export default {
       source: "phone-button",
     };
     const pathForApi = path.split("/").map(encodeURIComponent).join("/");
-    const githubUrl = `https://api.github.com/repos/${encodeURIComponent(env.GITHUB_OWNER)}/${encodeURIComponent(env.GITHUB_REPO)}/contents/${pathForApi}?branch=${encodeURIComponent(env.GITHUB_BRANCH)}`;
+    const githubUrl = `https://api.github.com/repos/${encodeURIComponent(env.GITHUB_OWNER)}/${encodeURIComponent(env.GITHUB_REPO)}/contents/${pathForApi}`;
 
     let githubResponse;
     try {
@@ -74,6 +74,7 @@ export default {
         },
         body: JSON.stringify({
           message: `Tap mark ${id}`,
+          branch: env.GITHUB_BRANCH,
           content: base64Utf8(`${JSON.stringify(record, null, 2)}\n`),
         }),
       });
